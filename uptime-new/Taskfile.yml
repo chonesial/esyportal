@@ -1,0 +1,51 @@
+version: '3'
+tasks:
+  backend:install:
+    cmds:
+      - cd backend && npm install
+
+  backend:dev:
+    cmds:
+      - cd backend && npm run dev
+
+  backend:test:
+    cmds:
+      - cd backend && npm test
+
+  frontend:install:
+    cmds:
+      - cd frontend-web && npm install
+
+  frontend:dev:
+    cmds:
+      - cd frontend-web && npm run dev
+
+  frontend:build:
+    cmds:
+      - cd frontend-web && npm run build
+
+  docker:up:
+    cmds:
+      - docker-compose up -d
+
+  docker:down:
+    cmds:
+      - docker-compose down
+
+  docker:logs:
+    cmds:
+      - docker-compose logs -f backend
+
+  setup:
+    cmds:
+      - task: backend:install
+      - task: frontend:install
+      - echo "Setup complete! Run 'task docker:up' to start all services"
+
+  dev:
+    cmds:
+      - |
+        echo "Starting development environment..."
+        docker-compose up -d mongodb redis
+        cd backend && npm run dev &
+        cd frontend-web && npm run dev

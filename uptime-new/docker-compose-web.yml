@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      image: ${{APP_IMAGE}}
+    container_name: uptime_web
+    ports:
+      - "5173:5173"     
+    networks:
+      - uptime_network
+    restart: unless-stopped
+    environment:
+      REACT_APP_API_URL: http://172.29.247.149:5000/api

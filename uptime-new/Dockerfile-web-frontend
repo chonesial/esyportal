@@ -1,0 +1,13 @@
+FROM node:18-alpine
+WORKDIR /app/frontend-web
+# Copy package files and install
+COPY frontend-web/package*.json ./
+RUN npm install
+# Copy source code
+COPY frontend-web ./
+# Build the app
+RUN npm run build
+# Expose the port (Vite default is 4173 for preview, 5173 for dev)
+EXPOSE 4173
+# Start the 'preview' server which serves the /dist folder
+CMD ["npm", "run", "preview", "--", "--host"]
