@@ -1,6 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const DashboardPage = () => {
+  const navigate = useNavigate();
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       <h1 className="text-4xl font-bold text-gray-800 mb-8">Dashboard</h1>
@@ -36,7 +38,11 @@ const DashboardPage = () => {
         <div className="card">
           <h2 className="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
           <div className="space-y-2">
-            <button className="btn btn-primary w-full">Upload New Content</button>
+            <button
+            onClick={() => navigate('/content/create')}
+            className="btn btn-primary w-full"
+>           Upload New Content
+            </button>
             <button className="btn btn-secondary w-full">View Analytics</button>
             <button className="btn btn-ghost w-full">Manage Subscriptions</button>
           </div>
