@@ -2,11 +2,11 @@ FROM node:18-alpine
 
 WORKDIR /app/backend
 
-# Copy package files
-COPY backend/package*.json ./
+# Copy package.json (package-lock.json is missing on host, so we don't COPY it)
+COPY backend/package.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# RUN npm install to generate the lockfile inside the container
+RUN npm install --omit=dev
 
 # Copy source code
 COPY backend/src ./src
